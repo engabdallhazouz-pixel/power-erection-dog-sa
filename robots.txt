@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR_SITE_URL/sitemap.xml
+Sitemap: https://engabdallhazouz-pixel.github.io/power-erection-dog-sa/sitemap.xml
