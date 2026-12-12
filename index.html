@@ -308,7 +308,18 @@ footer a{color:var(--gold)}
   window.addEventListener("hashchange",function(){show(location.hash.replace("#","").replace("-sa",""))});
   function body(f){return "الاسم: "+f.name.value+"\nالجوال: "+f.phone.value+"\nالمدينة: "+f.city.value+"\nالرسالة: "+f.msg.value}
   var f=document.getElementById("inqForm");
-  f.addEventListener("submit",function(e){e.preventDefault();window.open("mailto:"+EMAIL+"?subject="+encodeURIComponent("استفسار باور دوج – "+f.city.value)+"&body="+encodeURIComponent(body(f)))});
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=f.querySelector('button[type=submit]'),old=btn.textContent,el=f.elements;
+  btn.disabled=true;btn.textContent="جاري الإرسال...";
+  fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({name:el.name.value,phone:el.phone.value,city:el.city.value,message:el.msg.value,_subject:"استفسار باور دوج – "+el.city.value,_captcha:"false"})})
+  .then(function(r){return r.json()})
+  .then(function(){alert("تم إرسال استفسارك، سنرد عليك قريباً.");f.reset();})
+  .catch(function(){alert("تعذر الإرسال، تواصل معنا عبر واتساب.");})
+  .then(function(){btn.disabled=false;btn.textContent=old;});
+});
   document.getElementById("sendWa").onclick=function(){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(body(f)))};
 })();
 </script>
